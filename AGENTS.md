@@ -11,3 +11,5 @@
 - Do not invoke Codex or ChatGPT Work without owner permission.
 
 - End every development report with verified process status, CI/build/test results, pending dependencies, next step and required owner actions. Distinguish planned, running and completed work; never imply unattended continuation without an actual automation.
+
+- Process status format: end active development reports with a compact status card listing named processes, verified status, run IDs and links when available, active count, next step and owner actions. If all checks passed and no processes are active, use a short plain-text statement instead. If status cannot be verified, say so.
