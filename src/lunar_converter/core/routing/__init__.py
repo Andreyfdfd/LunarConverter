@@ -9,19 +9,30 @@ from lunar_converter.engines.documents.pandoc import render_markdown
 
 from lunar_converter.engines.documents.office import READERS, WRITERS, extract_document
 
+from lunar_converter.engines.documents.pdf import extract_pdf
+from lunar_converter.engines.documents.legacy import extract_doc
+
 MAX_BYTES = 32 * 1024 * 1024
 
-def convert(source: Path, destination: Path, *, encoding: str = "auto", pandoc: Path | None = None) -> Path:
+def convert(source: Path, destination: Path, *, encoding: str = "auto", pandoc: Path | None = None, soffice: Path | None = None) -> Path:
     source, destination = Path(source), Path(destination)
     a, b = source.suffix.lower(), destination.suffix.lower()
     office_route = a in READERS and b in WRITERS
-    if not supports(a, b) and not office_route:
+    special_route = a in {'.pdf', '.doc'} and b in WRITERS
+    if not supports(a, b) and not office_route and not special_route:
         raise ValueError("Unsupported route")
     if destination.exists() or destination.is_symlink():
         raise FileExistsError(destination)
     if not source.is_file():
         raise ValueError("Source must be a regular file")
-    if office_route:
+    if special_route:
+        if a == '.pdf':
+            output = extract_pdf(source, b)
+        else:
+            if soffice is None or pandoc is None:
+                raise ValueError('LibreOffice and Pandoc required for DOC')
+            output = extract_doc(source, b, soffice, pandoc)
+    elif office_route:
         if pandoc is None:
             raise ValueError("Pandoc is required for this document route")
         output = extract_document(source, b, pandoc)
