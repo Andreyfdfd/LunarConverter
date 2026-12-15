@@ -9,3 +9,5 @@
 - Do not commit user data, secrets, logs, environments or build binaries.
 - Do not publish installers until dependency licensing and release checks are complete.
 - Do not invoke Codex or ChatGPT Work without owner permission.
+
+- End every development report with verified process status, CI/build/test results, pending dependencies, next step and required owner actions. Distinguish planned, running and completed work; never imply unattended continuation without an actual automation.
