@@ -21,7 +21,7 @@ def convert(source: Path, destination: Path, *, encoding: str = "auto", pandoc: 
     source, destination = Path(source), Path(destination)
     a, b = source.suffix.lower(), destination.suffix.lower()
     office_route = a in READERS and b in WRITERS
-    special_route = a in {'.pdf', '.doc', '.xlsx', '.pptx'} and b in WRITERS
+    special_route = a in {'.pdf', '.doc', '.xlsx', '.pptx', '.xls', '.ods', '.ppt', '.odp'} and b in WRITERS
     if not supports(a, b) and not office_route and not special_route:
         raise ValueError("Unsupported route")
     if destination.exists() or destination.is_symlink():
@@ -36,8 +36,10 @@ def convert(source: Path, destination: Path, *, encoding: str = "auto", pandoc: 
         elif a == '.pdf':
             output = extract_pdf(source, b)
         else:
-            if soffice is None or pandoc is None:
-                raise ValueError('LibreOffice and Pandoc required for DOC')
+            if soffice is None:
+                raise ValueError('LibreOffice required for legacy office formats')
+            if a == '.doc' and pandoc is None:
+                raise ValueError('Pandoc required for DOC')
             output = extract_doc(source, b, soffice, pandoc)
     elif office_route:
         if pandoc is None:
