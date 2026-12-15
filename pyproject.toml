@@ -8,7 +8,8 @@ requires-python = ">=3.12"
 [project.optional-dependencies]
 pdf = ["pdfplumber>=0.11,<0.12"]
 structured = ["PyYAML>=6,<7", "defusedxml>=0.7,<1"]
-test = ["pytest>=8,<10", "PyYAML>=6,<7", "defusedxml>=0.7,<1"]
+office = ["openpyxl>=3.1,<4", "python-pptx>=1,<2"]
+test = ["openpyxl>=3.1,<4", "python-pptx>=1,<2", "pytest>=8,<10", "PyYAML>=6,<7", "defusedxml>=0.7,<1"]
 [project.scripts]
 lunar-converter = "lunar_converter.cli:main"
 [tool.setuptools.packages.find]
