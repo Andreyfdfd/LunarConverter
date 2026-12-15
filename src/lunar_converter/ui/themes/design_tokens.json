@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "colors": {
+    "bg": "#111114",
+    "bg_deep": "#0c0c0f",
+    "surface": "#19191d",
+    "surface_hover": "#25252a",
+    "surface_active": "#303035",
+    "surface_soft": "#151518",
+    "border": "#303036",
+    "text": "#ffffff",
+    "muted": "#b8b8c0",
+    "dim": "#8c8c96",
+    "accent": "#ffdf00",
+    "accent_hover": "#ffe84a",
+    "accent_pressed": "#e6c900",
+    "success": "#a6df4f",
+    "danger": "#ff6666"
+  },
+  "spacing": {
+    "small": 8,
+    "medium": 16,
+    "large": 24,
+    "gutter": 32,
+    "hero_inset": 40
+  },
+  "radius": {
+    "control": 10,
+    "card": 16,
+    "hero": 22
+  },
+  "type": {
+    "family": "Segoe UI",
+    "display": 60,
+    "display_compact": 46,
+    "section": 22,
+    "body": 14,
+    "caption": 12
+  },
+  "motion": {
+    "frame_ms": 16,
+    "control_ms": 150,
+    "navigation_ms": 200,
+    "page_ms": 230,
+    "impulse_ms": 880,
+    "impulse_limit": 3
+  },
+  "icon": {
+    "grid": 24,
+    "stroke": 1.65
+  }
+}
