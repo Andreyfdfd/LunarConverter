@@ -12,13 +12,14 @@ def main():
     cmd.add_argument("destination", type=Path)
     cmd.add_argument("--encoding", default="auto", choices=["auto", "utf-8", "utf-8-sig", "utf-16", "utf-16-le", "utf-16-be", "cp1251"])
     cmd.add_argument("--pandoc", type=Path, help="Trusted absolute Pandoc executable for rendered Markdown export")
+    cmd.add_argument('--soffice', type=Path)
     args = parser.parse_args()
     if args.command == "formats":
         for source, targets in ROUTES.items():
             print(source, "->", ", ".join(targets))
         return 0
     try:
-        print(convert(args.source, args.destination, encoding=args.encoding, pandoc=args.pandoc))
+        print(convert(args.source, args.destination, encoding=args.encoding, pandoc=args.pandoc, soffice=args.soffice))
         return 0
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Conversion failed: {exc}\n")
