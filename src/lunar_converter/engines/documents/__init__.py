@@ -7,4 +7,9 @@ def convert_text(data: str, source: str, target: str) -> str:
     if (source, target) == (".md", ".txt"):
         # Raw Markdown source export; semantic rendering is a later adapter.
         return data
+    from lunar_converter.engines.documents.structured import table_to_markdown, json_to_text
+    if source in (".csv", ".tsv") and target == ".md":
+        return table_to_markdown(data, "," if source == ".csv" else "\t")
+    if (source, target) == (".json", ".txt"):
+        return json_to_text(data)
     raise ValueError("Unsupported route")
