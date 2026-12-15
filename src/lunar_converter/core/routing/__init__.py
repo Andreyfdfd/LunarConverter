@@ -12,13 +12,16 @@ from lunar_converter.engines.documents.office import READERS, WRITERS, extract_d
 from lunar_converter.engines.documents.pdf import extract_pdf
 from lunar_converter.engines.documents.legacy import extract_doc
 
+from lunar_converter.engines.documents.spreadsheets import extract_workbook
+from lunar_converter.engines.documents.slides import extract_slides
+
 MAX_BYTES = 32 * 1024 * 1024
 
 def convert(source: Path, destination: Path, *, encoding: str = "auto", pandoc: Path | None = None, soffice: Path | None = None) -> Path:
     source, destination = Path(source), Path(destination)
     a, b = source.suffix.lower(), destination.suffix.lower()
     office_route = a in READERS and b in WRITERS
-    special_route = a in {'.pdf', '.doc'} and b in WRITERS
+    special_route = a in {'.pdf', '.doc', '.xlsx', '.pptx'} and b in WRITERS
     if not supports(a, b) and not office_route and not special_route:
         raise ValueError("Unsupported route")
     if destination.exists() or destination.is_symlink():
@@ -26,7 +29,11 @@ def convert(source: Path, destination: Path, *, encoding: str = "auto", pandoc: 
     if not source.is_file():
         raise ValueError("Source must be a regular file")
     if special_route:
-        if a == '.pdf':
+        if a == '.xlsx':
+            output = extract_workbook(source, b)
+        elif a == '.pptx':
+            output = extract_slides(source, b)
+        elif a == '.pdf':
             output = extract_pdf(source, b)
         else:
             if soffice is None or pandoc is None:
